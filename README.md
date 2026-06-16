@@ -1,4 +1,4 @@
-# koehi
+# kohei
 
 hyuk.xyz의 이전(舊) 웹. 원래 `h2j603/h2j603.github.io` 저장소의 `old/`
 폴더에 보존돼 있던 정적 사이트를 이 저장소로 이전한 것이다. 이름은 이 웹이
@@ -26,4 +26,4 @@ hyuk.xyz의 이전(舊) 웹. 원래 `h2j603/h2j603.github.io` 저장소의 `old/
 `.github/workflows/deploy.yml`이 저장소 루트를 GitHub Pages 아티팩트로
 업로드해 배포한다 (push 또는 수동 dispatch). Pages source는 워크플로가
 `actions/configure-pages`로 자동 활성화한다. 게시 주소는
-`https://h2j603.github.io/koehi/`.
+`https://h2j603.github.io/kohei/`.
