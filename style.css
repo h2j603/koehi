@@ -1,0 +1,363 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css");
+@font-face {
+	font-family: 'BookkMyungjo-Rg';
+	src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+}
+
+:root {
+	--c-ink: #000;
+	--c-bg: DeepSkyBlue;
+	--c-paper: gainsboro;
+	--rule: 1px;
+}
+
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	font-size: 100%;
+	box-sizing: border-box;
+}
+
+html { font-size: 15px; }
+
+body {
+	font-family: agchoijeongho-screen, serif;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 1rem;
+	word-break: keep-all;
+	color: var(--c-ink);
+	background-color: var(--c-bg);
+	cursor: default;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+a { text-decoration: none; color: inherit; }
+a:hover { filter: blur(4px); }
+li { list-style: none; }
+
+/* ============================================================
+   Page routing (#page1 default, #page2 via :target)
+   ============================================================ */
+.page { display: none; }
+#page1 {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+}
+.page:target { display: block; }
+body:has(#page2:target) #page1 { display: none !important; }
+
+/* ============================================================
+   Container — A4 portrait (210:297), 2x2 grid of equal cells.
+   `minmax(0,1fr)` prevents content from forcing rows to grow.
+   Black background + 1px gap = uniform 1px rules between cells.
+   ============================================================ */
+.container {
+	position: relative;
+	margin: 0 auto;
+	width: min(35rem, calc(100vw - 2rem));
+	aspect-ratio: 210 / 297;
+	background-color: var(--c-ink);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+	gap: var(--rule);
+	overflow: hidden;
+}
+.container::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(to top,    var(--c-bg), transparent 3%),
+		linear-gradient(to bottom, var(--c-bg), transparent 3%),
+		linear-gradient(to left,   var(--c-bg), transparent 3%),
+		linear-gradient(to right,  var(--c-bg), transparent 3%);
+	pointer-events: none;
+	mix-blend-mode: hard-light;
+}
+
+/* Each cell: header (3rem) + body (auto). overflow:hidden inside
+   so vertical-rl text never bleeds out. */
+.quad {
+	background-color: var(--c-paper);
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	position: relative;
+}
+
+.quad-header {
+	flex: 0 0 3rem;
+	border-bottom: var(--rule) solid var(--c-ink);
+	background: var(--c-paper);
+	position: relative;
+}
+.quad-header.invert {
+	background: var(--c-ink);
+	color: var(--c-paper);
+	border-bottom-color: var(--c-ink);
+}
+.titletext {
+	position: absolute;
+	top: 50%; left: 50%;
+	transform: translate(-50%, -50%) rotate(-90deg);
+	transform-origin: center;
+	writing-mode: vertical-rl;
+	white-space: pre;
+	font-family: kozuka-mincho-pr6n, optique-display, serif;
+	font-weight: 900;
+	font-size: 1rem;
+	letter-spacing: 2.5px;
+}
+
+.quad-body {
+	flex: 1 1 0;
+	min-height: 0;
+	min-width: 0;
+	overflow: hidden;
+	position: relative;
+}
+
+/* ============================================================
+   BIO — vertical-rl text, columns flow right→left.
+   Horizontal scroll if too many bullets to fit.
+   ============================================================ */
+.bio-body {
+	padding: 0.6rem 0.8rem;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+}
+.bio-body::-webkit-scrollbar { display: none; }
+.bio-list {
+	height: 100%;
+	writing-mode: vertical-rl;
+	font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+	line-height: 1.6;
+	letter-spacing: 1px;
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	gap: 0.4rem;
+}
+.bio-list li {
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+
+/* ============================================================
+   PRINT WORKS — title-only grid, one work per cell.
+   Horizontal text, top-stacked. Click to open image / external URL.
+   Same divider treatment as .notes-list (ink bg + 1px gap).
+   ============================================================ */
+.works-print {
+	background: var(--c-ink);
+	overflow: hidden;
+}
+.print-list {
+	display: grid;
+	grid-auto-rows: minmax(0, 1fr);
+	gap: var(--rule);
+	background: var(--c-ink);
+	height: 100%;
+	width: 100%;
+}
+.print-list li {
+	background: var(--c-paper);
+	padding: 0.5rem 0.8rem;
+	font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+	line-height: 1.4;
+	display: flex;
+	align-items: flex-start;
+	overflow: hidden;
+}
+.print-list li a {
+	display: block;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.works-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	width: 100%;
+	background: var(--c-paper);
+	color: rgba(0,0,0,0.4);
+	font-size: 0.75rem;
+	text-align: center;
+	padding: 1rem;
+}
+
+/* ============================================================
+   NOTES — black sidebar (vertical title) + ✽ list.
+   ============================================================ */
+.notes-layout {
+	display: grid;
+	grid-template-columns: 16% minmax(0, 1fr);
+	height: 100%;
+	background: var(--c-ink);
+	gap: var(--rule);
+}
+.notes-sidebar {
+	background: var(--c-ink);
+	color: var(--c-paper);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	writing-mode: vertical-rl;
+	font-family: kozuka-mincho-pr6n, optique-display, serif;
+	font-weight: 900;
+	font-size: clamp(0.7rem, 1.4vw, 0.95rem);
+	letter-spacing: 2px;
+	padding: 0.5rem 0;
+	text-align: center;
+}
+.notes-list {
+	display: grid;
+	grid-auto-rows: minmax(0, 1fr);
+	background: var(--c-ink);
+	gap: var(--rule);
+	overflow: hidden;
+}
+.notes-list li {
+	background: var(--c-paper);
+	padding: 0.5rem 0.6rem;
+	font-size: clamp(0.65rem, 1.4vw, 0.85rem);
+	line-height: 1.4;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	overflow: hidden;
+}
+.notes-list .dot {
+	display: block;
+	margin-bottom: 0.2rem;
+}
+
+/* ============================================================
+   WEB WORKS — 8 vertical-text columns + numerals strip.
+   ============================================================ */
+.works-web-body {
+	padding: 0;
+	background: var(--c-ink);
+}
+.works-web {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	grid-template-rows: minmax(0, 1fr) 2.4rem;
+	gap: var(--rule);
+	background: var(--c-ink);
+	height: 100%;
+	width: 100%;
+}
+.works-web li {
+	background: var(--c-paper);
+	overflow: hidden;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 0.4rem 0;
+}
+.works-web li a {
+	writing-mode: vertical-rl;
+	font-family: kozuka-mincho-pr6n, optique-display, serif;
+	font-weight: 900;
+	font-size: clamp(0.55rem, 1.2vw, 0.78rem);
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+.works-web .num {
+	background: var(--c-paper);
+	font-family: kozuka-mincho-pr6n, optique-display, serif;
+	font-weight: 900;
+	font-size: 1rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ============================================================
+   Card (page2)
+   ============================================================ */
+.container-card {
+	position: absolute;
+	top: 50%; left: 50%;
+	transform: translate(-50%, -50%);
+	background-color: var(--c-paper);
+	width: min(25rem, calc(100vw - 2rem));
+	aspect-ratio: 5 / 3;
+	overflow: hidden;
+}
+.container-card::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(to top,    var(--c-bg), transparent 3%),
+		linear-gradient(to bottom, var(--c-bg), transparent 3%),
+		linear-gradient(to left,   var(--c-bg), transparent 3%),
+		linear-gradient(to right,  var(--c-bg), transparent 3%);
+	pointer-events: none;
+	mix-blend-mode: hard-light;
+}
+.border {
+	position: absolute;
+	inset: 0;
+	border: var(--rule) solid var(--c-ink);
+}
+.card-body {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+}
+.card-content {
+	margin: 1.5rem;
+	line-height: 1.65rem;
+}
+.card-content b {
+	font-family: optique-display, serif;
+	font-weight: 700;
+}
+
+/* ============================================================
+   Page2 absolute positioning (the card is centered)
+   ============================================================ */
+#page2 {
+	position: relative;
+	min-height: 60vh;
+}
+
+/* ============================================================
+   Loading state — hide until web fonts settle
+   ============================================================ */
+html.wf-loading .container,
+html.wf-loading .container-card { visibility: hidden; }
+
+/* ============================================================
+   Mobile (≤600px)
+   ============================================================ */
+@media (max-width: 600px) {
+	html { font-size: 13px; }
+	body { padding: 0.5rem; }
+	.titletext { font-size: 0.85rem; letter-spacing: 1.5px; }
+	.mobile-hidden { display: none; }
+	.container { width: 100%; max-width: 28rem; }
+	.container-card { width: 100%; max-width: 22rem; }
+}
+
